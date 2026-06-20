@@ -1,0 +1,32 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://localhost:5173"
+              - "http://localhost:5174"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: api-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/**
+          filters:
+            - name: JwtAuth
+              args: {}
+
+jwt:
+  secret: dss-jwt-secret-key-must-be-at-least-256-bits-long-for-hs256-algorithm-security
+
+logging:
+  config: classpath:logback-spring.xml

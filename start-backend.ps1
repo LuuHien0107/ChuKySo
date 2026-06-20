@@ -1,0 +1,11 @@
+Write-Host "Recommended: run everything with Docker:" -ForegroundColor Cyan
+Write-Host "  .\start-all.ps1"
+Write-Host ""
+Write-Host "Or start each Java service manually (Core Service FIRST):"
+Write-Host ""
+Write-Host "  1. cd core-service   ; mvn spring-boot:run"
+Write-Host "  2. cd api-service    ; mvn spring-boot:run"
+Write-Host "  3. cd api-gateway    ; mvn spring-boot:run"
+Write-Host "  4. cd frontend       ; npm run dev"
+Write-Host ""
+Write-Host "Ports: Gateway=8080, API=8081, Core=8082, Frontend=5174"

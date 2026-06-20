@@ -1,0 +1,39 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: api-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/digital_signature
+    redis:
+      host: localhost
+      port: 6379
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+minio:
+  endpoint: http://localhost:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket:
+    original: original-documents
+
+rabbitmq:
+  queue:
+    signing-requests: signing.requests
+
+jwt:
+  secret: dss-jwt-secret-key-must-be-at-least-256-bits-long-for-hs256-algorithm-security
+  expiration-ms: 3600000
+
+logging:
+  config: classpath:logback-spring.xml

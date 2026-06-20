@@ -1,0 +1,35 @@
+spring:
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:3000"
+              - "http://localhost:5173"
+              - "http://localhost:5174"
+              - "http://localhost"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        - id: api-service
+          uri: http://api-service:8081
+          predicates:
+            - Path=/api/**
+          filters:
+            - name: JwtAuth
+              args: {}
+
+logging:
+  logstash:
+    destination: logstash:5000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
