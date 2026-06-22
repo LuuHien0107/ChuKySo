@@ -18,7 +18,8 @@ export default function LoginPage() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('userId', data.userId);
       localStorage.setItem('username', data.username);
-      navigate('/');
+      localStorage.setItem('role', data.role || 'USER');
+      navigate(data.role === 'ADMIN' ? '/admin' : '/');
     } catch (err) {
       setError(err.response?.data?.error || 'Đăng nhập thất bại');
     } finally {

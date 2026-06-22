@@ -16,6 +16,8 @@ public class User {
     @Indexed(unique = true)
     private String email;
     private String passwordHash;
+    private Role role = Role.USER;
+    private Boolean locked = false;
     private Instant createdAt;
 
     public String getId() { return id; }
@@ -26,6 +28,14 @@ public class User {
     public void setEmail(String email) { this.email = email; }
     public String getPasswordHash() { return passwordHash; }
     public void setPasswordHash(String passwordHash) { this.passwordHash = passwordHash; }
+    public Role getRole() { return role; }
+    public void setRole(Role role) { this.role = role; }
+    public Boolean getLocked() { return locked; }
+    public void setLocked(Boolean locked) { this.locked = locked; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
+
+    public boolean isLocked() {
+        return Boolean.TRUE.equals(locked);
+    }
 }

@@ -28,4 +28,10 @@ export const getSigningStatus = (traceId) => api.get(`/documents/status/${traceI
 export const downloadSigned = (id) =>
   api.get(`/documents/${id}/download`, { responseType: 'blob' });
 
+export const adminListUsers = () => api.get('/admin/users');
+export const adminLockUser = (id) => api.put(`/admin/users/${id}/lock`);
+export const adminUnlockUser = (id) => api.put(`/admin/users/${id}/unlock`);
+export const adminListUserDocuments = (userId) => api.get(`/admin/users/${userId}/documents`);
+export const adminListSigningLogs = () => api.get('/admin/signing-logs');
+
 export default api;

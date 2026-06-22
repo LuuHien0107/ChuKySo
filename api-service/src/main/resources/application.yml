@@ -35,5 +35,12 @@ jwt:
   secret: dss-jwt-secret-key-must-be-at-least-256-bits-long-for-hs256-algorithm-security
   expiration-ms: 3600000
 
+admin:
+  seed:
+    enabled: true
+    username: admin
+    email: admin@dss.local
+    password: Admin@123
+
 logging:
   config: classpath:logback-spring.xml

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   downloadSigned,
   getSigningStatus,
@@ -11,6 +11,7 @@ import {
 export default function DashboardPage() {
   const navigate = useNavigate();
   const username = localStorage.getItem('username') || 'User';
+  const role = localStorage.getItem('role');
   const [documents, setDocuments] = useState([]);
   const [selected, setSelected] = useState([]);
   const [pin, setPin] = useState('');
@@ -132,6 +133,11 @@ export default function DashboardPage() {
     <div className="container">
       <div className="nav">
         <h1 style={{ margin: 0 }}>Chữ ký số</h1>
+        {role === 'ADMIN' && (
+          <Link to="/admin" className="nav-link">
+            Quản trị
+          </Link>
+        )}
         <span>Xin chào, {username}</span>
         <button className="secondary" onClick={handleLogout}>
           Đăng xuất

@@ -3,6 +3,7 @@ package com.dss.api.service;
 import com.dss.api.dto.LoginRequest;
 import com.dss.api.dto.RegisterRequest;
 import com.dss.api.model.Certificate;
+import com.dss.api.model.Role;
 import com.dss.api.model.User;
 import com.dss.api.repository.CertificateRepository;
 import com.dss.api.repository.UserRepository;
@@ -49,6 +50,8 @@ public class AuthService {
         user.setUsername(request.getUsername());
         user.setEmail(request.getEmail());
         user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
+        user.setRole(Role.USER);
+        user.setLocked(false);
         user.setCreatedAt(Instant.now());
         user = userRepository.save(user);
 
@@ -97,12 +100,17 @@ public class AuthService {
         if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
             throw new IllegalArgumentException("Invalid credentials");
         }
+        if (user.isLocked()) {
+            throw new IllegalStateException("Tài khoản đã bị khóa. Liên hệ quản trị viên.");
+        }
 
-        String token = jwtService.generateToken(user.getId(), user.getUsername());
+        Role role = user.getRole() != null ? user.getRole() : Role.USER;
+        String token = jwtService.generateToken(user.getId(), user.getUsername(), role.name());
         Map<String, Object> response = new HashMap<>();
         response.put("token", token);
         response.put("userId", user.getId());
         response.put("username", user.getUsername());
+        response.put("role", role.name());
         return response;
     }
 }

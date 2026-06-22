@@ -50,8 +50,14 @@ public class JwtAuthGatewayFilterFactory extends AbstractGatewayFilterFactory<Jw
                         .build()
                         .parseSignedClaims(token)
                         .getPayload();
+                String role = claims.get("role", String.class);
+                if (role == null || role.isBlank()) {
+                    role = "USER";
+                }
+                String finalRole = role;
                 ServerWebExchange mutated = exchange.mutate()
                         .request(r -> r.header("X-User-Id", claims.getSubject())
+                                .header("X-User-Role", finalRole)
                                 .headers(h -> h.remove(HttpHeaders.AUTHORIZATION)))
                         .build();
                 return chain.filter(mutated);
